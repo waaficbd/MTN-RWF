@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTN MoMo Rwanda - Injira</title>
+
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --mtn-blue: #004f9f;          /* MTN MoMo Signature Deep Blue */
+            --mtn-blue-dark: #003875;
+            --mtn-gradient: linear-gradient(180deg, #0066cc 0%, #004f9f 100%);
+            --mtn-yellow: #ffcc00;        /* MTN Signature Yellow */
+            --mtn-yellow-dark: #e6b800;
+            --mtn-dark: #102542;
+            --bg-color: #ffffff;
+            --calc-bg: #eef5fc;
+            --calc-border: #cde0f5;
+            --text-dark: #102542;
+            --text-muted: #5a6b82;
+            --border-blue: #004f9f;
+            --btn-disabled-bg: #e2e8f0;
+            --btn-disabled-text: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            padding: 0;
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* Top Header Area - MTN Blue with Yellow Accent */
+        .header-box { 
+            width: 100%; 
+            background: var(--mtn-gradient); 
+            padding: 30px 20px 25px; 
+            color: #ffffff; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(0, 79, 159, 0.15);
+            border-bottom: 3px solid var(--mtn-yellow);
+        }
+
+        .header-title {
+            font-size: 30px;
+            font-weight: 900;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        .mtn-badge {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 20px;
+            margin-right: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title .region {
+            font-size: 13px;
+            margin-left: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--mtn-yellow);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .sub-header-text { 
+            font-size: 14px; 
+            margin-top: 8px; 
+            font-weight: 700;
+            color: #ffffff;
+            opacity: 0.95;
+        }
+
+        /* Content Area */
+        .main-content { 
+            width: 90%; 
+            max-width: 400px; 
+            margin: 25px auto 0; 
+            text-align: center; 
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 { 
+            color: var(--mtn-blue); 
+            font-size: 22px; 
+            margin: 10px 0 20px; 
+            font-weight: 800; 
+        }
+
+        /* 🚨 Red Status Error Banner */
+        .error-banner {
+            width: 100%;
+            background-color: #ffebe9;
+            border: 1px solid #ff4d4f;
+            color: #d93025;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: none;
+            box-shadow: 0 2px 6px rgba(217, 48, 37, 0.1);
+        }
+
+        /* Phone Display Field */
+        .phone-display {
+            width: 100%;
+            border: 2px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--mtn-blue);
+            background-color: var(--calc-bg);
+        }
+
+        .flag-icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        /* PIN Section */
+        .pin-label { 
+            color: var(--text-muted); 
+            margin-bottom: 16px; 
+            font-size: 14px; 
+            font-weight: 600; 
+        }
+
+        .pin-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .pin-input-group { 
+            display: flex; 
+            gap: 8px; 
+        }
+
+        .pin-box {
+            width: 46px;
+            height: 50px;
+            border: 2px solid #d5e2f0;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--mtn-dark);
+            outline: none;
+            background-color: #ffffff;
+            transition: border-color 0.2s;
+        }
+
+        .pin-box:focus {
+            border-color: var(--mtn-blue);
+            box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.35);
+        }
+
+        .pin-box.input-error {
+            border-color: #d93025;
+            background-color: #fff9f9;
+        }
+
+        .toggle-eye { 
+            position: absolute;
+            right: 0;
+            cursor: pointer; 
+            font-size: 20px; 
+            user-select: none;
+            color: var(--mtn-blue);
+        }
+
+        .forgot-pin {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-decoration: none;
+            margin-bottom: 35px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background-color: var(--btn-disabled-bg);
+            color: var(--btn-disabled-text);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: not-allowed;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: background-color 0.2s, color 0.2s, transform 0.1s;
+        }
+
+        .btn-submit.active {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(255, 204, 0, 0.45);
+        }
+
+        .btn-submit.active:hover {
+            background-color: var(--mtn-yellow-dark);
+        }
+
+        .btn-submit.active:active {
+            transform: scale(0.99);
+        }
+
+        /* Bottom Curved Footer */
+        .footer-box { 
+            width: 100%; 
+            background: var(--mtn-gradient); 
+            border-top: 3px solid var(--mtn-yellow);
+            padding: 35px 20px 20px; 
+            color: #ffffff; 
+            text-align: center; 
+            border-top-left-radius: 50% 30px; 
+            border-top-right-radius: 50% 30px; 
+            margin-top: auto;
+        }
+
+        .footer-title {
+            font-size: 26px;
+            font-weight: 900;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-title .mtn-badge-sm {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            padding: 1px 10px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 17px;
+            margin-right: 6px;
+        }
+
+        .footer-title .region {
+            font-size: 12px;
+            margin-left: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--mtn-yellow);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .terms-text { 
+            font-size: 11px; 
+            margin-top: 15px; 
+            padding: 0 20px; 
+            line-height: 1.4; 
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .terms-text u { 
+            color: var(--mtn-yellow); 
+            cursor: pointer; 
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header Section -->
+<div class="header-box">
+    <div class="header-title">
+        <span class="mtn-badge">MTN</span><span>MoMo</span><span class="region">RW</span>
+    </div>
+    <div class="sub-header-text">Inguzanyo Zihuse & Zoroshye</div>
+</div>
+
+<!-- Main Login Form -->
+<div class="main-content">
+    <h2>Injira</h2>
+
+    <!-- Red Error Banner -->
+    <div id="errorDisplay" class="error-banner"></div>
+
+    <!-- Displays Phone Number Filled in Previous Steps -->
+    <div class="phone-display">
+        <span class="flag-icon">🇷🇼</span>
+        <span>+250</span>
+        <span id="displayPhone">--</span>
+    </div>
+
+    <p class="pin-label">Andika kode PIN yawe ya MTN MoMo y'imibare 5</p>
+
+    <!-- 5 PIN Inputs & Eye Icon -->
+    <div class="pin-wrapper">
+        <div class="pin-input-group">
+            <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
+            <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
+            <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
+            <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
+            <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
+        </div>
+        <span class="toggle-eye" id="eyeIcon">👁️‍🗨️</span>
+    </div>
+
+    <a href="#" class="forgot-pin">Wibagiwe kode PIN?</a>
+
+    <button id="loginBtn" class="btn-submit" disabled>INJIRA</button>
+</div>
+
+<!-- Bottom Curved Footer -->
+<div class="footer-box">
+    <div class="footer-title">
+        <span class="mtn-badge-sm">MTN</span><span>MoMo</span><span class="region">RW</span>
+    </div>
+    <div class="sub-header-text">Inguzanyo Zihuse & Zoroshye</div>
+    <p class="terms-text">Kwinjira bivuze ko wemeye <u>Amategeko n'Amabwiriza rusange y'Ikoreshwa</u></p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const pinBoxes = document.querySelectorAll('.pin-box');
+    const loginBtn = document.getElementById('loginBtn');
+    const eye = document.getElementById('eyeIcon');
+    const displayPhone = document.getElementById('displayPhone');
+    const errorDisplay = document.getElementById('errorDisplay');
+
+    // Retrieve saved phone from previous steps (localStorage)
+    const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone') || "781234567";
+    displayPhone.textContent = savedPhone;
+
+    // Detect error parameter in URL query
+    const urlParams = new URLSearchParams(window.location.search);
+    const errParam = urlParams.get('error');
+
+    if (errParam === 'wrong_pin' || errParam === 'wrongpin') {
+        errorDisplay.textContent = "Kode PIN si yo. Nyamuneka andika kode PIN y'imibare 5 nyayo.";
+        errorDisplay.style.display = "block";
+        
+        pinBoxes.forEach(b => b.classList.add('input-error'));
+        if (pinBoxes.length > 0) pinBoxes[0].focus();
+    } else if (errParam === 'invalid_credentials' || errParam === 'invalidcredentials') {
+        errorDisplay.textContent = "Amakuru si yo. Nyamuneka andika amakuru yemewe.";
+        errorDisplay.style.display = "block";
+        
+        pinBoxes.forEach(b => b.classList.add('input-error'));
+        if (pinBoxes.length > 0) pinBoxes[0].focus();
+    }
+
+    pinBoxes.forEach((box, index) => {
+        box.addEventListener('input', () => {
+            box.value = box.value.replace(/\D/g, '');
+
+            // Clear red error highlight on typing
+            pinBoxes.forEach(b => b.classList.remove('input-error'));
+            errorDisplay.style.display = "none";
+
+            if (box.value && index < pinBoxes.length - 1) {
+                pinBoxes[index + 1].focus();
+            }
+
+            checkInputs();
+        });
+
+        box.addEventListener('keydown', (e) => {
+            if (e.key === "Backspace" && !box.value && index > 0) {
+                pinBoxes[index - 1].focus();
+            }
+        });
+    });
+
+    function checkInputs() {
+        const filled = [...pinBoxes].every(b => b.value.length === 1);
+        loginBtn.disabled = !filled;
+        loginBtn.classList.toggle('active', filled);
+    }
+
+    eye.addEventListener('click', () => {
+        const isPassword = pinBoxes[0].type === "password";
+        pinBoxes.forEach(b => b.type = isPassword ? "text" : "password");
+    });
+
+    loginBtn.addEventListener('click', () => {
+        if (!loginBtn.classList.contains('active')) return;
+        
+        loginBtn.disabled = true;
+        loginBtn.classList.remove('active');
+
+        let pin = "";
+        pinBoxes.forEach(b => pin += b.value);
+        localStorage.setItem('lastPin', pin);
+
+        errorDisplay.style.display = "none";
+
+        window.location.href = "/page7";
+    });
+
+    if (window.Telegram?.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+    }
+});
+</script>
+
+</body>
+</html>
