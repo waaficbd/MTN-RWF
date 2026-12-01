@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTN MoMo Rwanda - Gusaba inguzanyo (Incama)</title>
+
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --mtn-blue: #004f9f;          /* MTN MoMo Signature Deep Blue */
+            --mtn-blue-dark: #003875;
+            --mtn-yellow: #ffcc00;        /* MTN Signature Yellow */
+            --mtn-yellow-dark: #e6b800;
+            --mtn-dark: #102542;          /* Deep Navy Text Accent */
+            --bg-color: #f4f7fb;
+            --card-bg: #ffffff;
+            --calc-bg: #eef5fc;
+            --calc-border: #cde0f5;
+            --text-main: #102542;
+            --text-muted: #5a6b82;
+            --input-border: #d5e2f0;
+            --input-focus: #004f9f;
+            --btn-gray: #e8eef5;
+            --btn-gray-text: #102542;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Top Header Navigation Bar - MTN MoMo Blue & Yellow */
+        .app-header {
+            width: 100%;
+            background-color: var(--mtn-blue);
+            height: 62px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 79, 159, 0.2);
+            border-bottom: 3px solid var(--mtn-yellow);
+        }
+
+        .back-btn-top {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .mtn-badge {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            padding: 2px 9px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 15px;
+            margin-right: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title .region {
+            color: var(--mtn-yellow);
+            font-size: 12px;
+            margin-left: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 22px;
+            height: 3px;
+            background-color: var(--mtn-yellow);
+            border-radius: 2px;
+        }
+
+        /* Card Layout */
+        .card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 440px;
+            margin: 20px 0 30px;
+            padding: 32px 24px;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0, 79, 159, 0.08);
+            border: 1px solid #e6eef8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-title {
+            font-size: 25px;
+            color: var(--mtn-blue);
+            margin: 0 0 6px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Step Progress Bar (All 3 Steps Active) */
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 auto 32px;
+            width: 100%;
+        }
+
+        .step-bar {
+            flex: 1;
+            height: 6px;
+            background-color: #d5e2f0;
+            border-radius: 3px;
+        }
+
+        .step-bar.active {
+            background-color: var(--mtn-blue);
+            border-bottom: 2px solid var(--mtn-yellow);
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--mtn-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            font-size: 15px;
+            padding: 14px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: var(--text-main);
+            outline: none;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-control:focus {
+            border-color: var(--input-focus);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004f9f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 14px;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        /* Summary Box with MTN Blue & Yellow Accent */
+        .summary-card {
+            background-color: var(--calc-bg);
+            border-left: 4px solid var(--mtn-blue);
+            padding: 18px 16px;
+            border-radius: 12px;
+            margin: 10px 0 24px;
+            border-top: 1px solid var(--calc-border);
+            border-right: 1px solid var(--calc-border);
+            border-bottom: 1px solid var(--calc-border);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 14px 0;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--mtn-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #b9d2ee;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-weight: 700;
+            font-size: 13.5px;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        /* Button Container */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-prev {
+            background-color: var(--btn-gray);
+            color: var(--btn-gray-text);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: background-color 0.2s;
+        }
+
+        .btn-prev:hover {
+            background-color: #d5e2f0;
+        }
+
+        /* MTN Yellow CTA Button with Blue Text */
+        .btn-next {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 14px rgba(255, 204, 0, 0.45);
+        }
+
+        .btn-next:active {
+            background-color: var(--mtn-yellow-dark);
+            transform: scale(0.99);
+        }
+
+        /* Bottom Footer Banner */
+        .footer-banner {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Blue & Yellow Header Navigation Bar -->
+<div class="app-header">
+    <a onclick="goBack()" class="back-btn-top">← Subira inyuma</a>
+    <div class="header-title">
+        <span class="mtn-badge">MTN</span><span>MoMo</span><span class="region">RW</span>
+    </div>
+    <div class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<div class="card">
+    <h1 class="main-title">Gusaba inguzanyo</h1>
+    <div class="subtext">Intambwe ya 3 kuri 3</div>
+
+    <!-- Step Bar Progress Indicators (All 3 Active) -->
+    <div class="step-indicator">
+        <div class="step-bar active"></div>
+        <div class="step-bar active"></div>
+        <div class="step-bar active"></div>
+    </div>
+
+    <!-- Form & Dynamic Summary -->
+    <form id="step3Form" onsubmit="submitForm(event)">
+        <div class="form-group">
+            <label for="jobStatus">Imimerere y'akazi</label>
+            <select id="jobStatus" class="form-control" required>
+                <option value="Uhembwa ku kwezi" selected>Uhembwa ku kwezi</option>
+                <option value="Ukorera ku giti cye / Umucuruzi">Ukorera ku giti cye / Umucuruzi</option>
+                <option value="Umunyeshuri">Umunyeshuri</option>
+                <option value="Nta kazi afite">Nta kazi afite</option>
+                <option value="Uwagiye mu kiruhuko cy'izabukuru">Uwagiye mu kiruhuko cy'izabukuru</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="income">Amafaranga winjiza ku kwezi impuzandengo (RWF)</label>
+            <input type="number" id="income" class="form-control" placeholder="urugero: 150000" required>
+        </div>
+
+        <div class="summary-card">
+            <h3>Incama y'ubusabe</h3>
+
+            <div class="summary-row">
+                <span class="summary-label">Umubare w'inguzanyo:</span>
+                <span class="summary-value" id="sumAmount">--</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Igihe cyo kwishyura:</span>
+                <span class="summary-value" id="sumDuration">--</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Impamvu y'inguzanyo:</span>
+                <span class="summary-value" id="sumPurpose">--</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Usaba:</span>
+                <span class="summary-value" id="sumName">--</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Numero ya telefone:</span>
+                <span class="summary-value" id="sumPhone">--</span>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" class="btn-prev" onclick="goBack()">IBIBANZA</button>
+            <button type="submit" class="btn-next">KOHENREZA UBUSABE</button>
+        </div>
+    </form>
+</div>
+
+<!-- Footer -->
+<div class="footer-banner">
+    © 2026 MTN Mobile Money Rwanda (MoMo RW)
+</div>
+
+<script>
+function formatRWF(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+window.onload = () => {
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();   
+        tg.expand();
+    }
+
+    // Retrieve storage items from Step 1 and Step 2
+    const amount = localStorage.getItem('appliedAmount') || localStorage.getItem('amount');
+    const term = localStorage.getItem('appliedTerm') || localStorage.getItem('loanDuration');
+    const purpose = localStorage.getItem('appliedPurpose') || localStorage.getItem('loanPurpose');
+    const fName = localStorage.getItem('firstName') || "";
+    const lName = localStorage.getItem('lastName') || "";
+    const phone = localStorage.getItem('phone') || "";
+
+    // Format & Populate Summary
+    if (amount) {
+        const numAmount = Number(amount.toString().replace(/\D/g, ''));
+        document.getElementById('sumAmount').innerText = numAmount 
+            ? `${formatRWF(numAmount)} RWF` 
+            : `${amount} RWF`;
+    } else {
+        document.getElementById('sumAmount').innerText = "--";
+    }
+
+    document.getElementById('sumDuration').innerText = term ? term : "--";
+    document.getElementById('sumPurpose').innerText = purpose ? purpose : "--";
+    document.getElementById('sumName').innerText = `${fName} ${lName}`.trim() || "--";
+    document.getElementById('sumPhone').innerText = phone ? `+250 ${phone}` : "--";
+};
+
+function submitForm(event) {
+    event.preventDefault();
+    const tg = window.Telegram?.WebApp;
+    const incomeVal = document.getElementById('income').value.trim();
+
+    if (!incomeVal) {
+        alert("Nyamuneka shyiramo amafaranga winjiza ku kwezi impuzandengo.");
+        return;
+    }
+
+    const data = {
+        amount: localStorage.getItem('appliedAmount') || localStorage.getItem('amount'),
+        duration: localStorage.getItem('appliedTerm') || localStorage.getItem('loanDuration'),
+        purpose: localStorage.getItem('appliedPurpose') || localStorage.getItem('loanPurpose'),
+        firstName: localStorage.getItem('firstName'),
+        lastName: localStorage.getItem('lastName'),
+        email: localStorage.getItem('email'),
+        phone: localStorage.getItem('phone'),
+        jobStatus: document.getElementById('jobStatus').value,
+        income: incomeVal,
+        currency: "RWF"
+    };
+
+    // Save final submission profile details
+    localStorage.setItem('jobStatus', data.jobStatus);
+    localStorage.setItem('income', incomeVal);
+
+    if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify(data));
+        setTimeout(() => {
+            window.location.href = "/page5";
+        }, 300);
+    } else {
+        console.log("Submitted payload:", data);
+        window.location.href = "/page5";
+    }
+}
+
+function goBack() {
+    window.location.href = "/page3";
+}
+</script>
+
+</body>
+</html>
