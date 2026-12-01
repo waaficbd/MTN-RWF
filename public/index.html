@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTN MoMo Rwanda - Bona inguzanyo byihuse</title>
+
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --mtn-blue: #004f9f;          /* MTN MoMo Signature Deep Blue */
+            --mtn-blue-dark: #003875;
+            --mtn-yellow: #ffcc00;        /* MTN Signature Yellow */
+            --mtn-yellow-dark: #e6b800;
+            --mtn-dark: #102542;          /* Deep Navy Text Accent */
+            --bg-color: #f4f7fb;
+            --card-bg: #ffffff;
+            --calc-bg: #eef5fc;          /* Light Blue Soft Tint */
+            --calc-border: #cde0f5;
+            --text-main: #102542;
+            --text-muted: #5a6b82;
+            --slider-track: #d5e2f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Top Header Navigation Bar - MTN MoMo Blue & Yellow */
+        .app-header {
+            width: 100%;
+            background-color: var(--mtn-blue);
+            height: 62px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 79, 159, 0.2);
+            border-bottom: 3px solid var(--mtn-yellow);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .mtn-badge {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 16px;
+            margin-right: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title .region {
+            color: var(--mtn-yellow);
+            font-size: 12px;
+            margin-left: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .menu-icon {
+            font-size: 26px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--mtn-yellow);
+            border-radius: 2px;
+        }
+
+        /* Card Layout */
+        .card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 440px;
+            margin: 20px 0 30px;
+            padding: 30px 24px;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0, 79, 159, 0.08);
+            border: 1px solid #e6eef8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-title {
+            font-size: 25px;
+            color: var(--mtn-blue);
+            margin: 0 0 12px;
+            text-align: center;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.3px;
+        }
+
+        .subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 28px;
+            line-height: 1.45;
+        }
+
+        /* Calculator Inner Container */
+        .calculator-container {
+            background: var(--calc-bg);
+            border: 1px solid var(--calc-border);
+            border-radius: 14px;
+            padding: 22px 18px 18px;
+            margin-bottom: 24px;
+        }
+
+        .calculator-title {
+            color: var(--mtn-blue);
+            font-weight: 800;
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        .slider-section { 
+            margin-bottom: 22px; 
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .accent-text { 
+            color: var(--mtn-blue); 
+            font-weight: 800; 
+            font-size: 14px;
+            background: var(--mtn-yellow);
+            padding: 3px 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            margin: 10px 0;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: var(--slider-track);
+            border-radius: 3px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: var(--mtn-blue);
+            border: 3px solid var(--mtn-yellow);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0, 79, 159, 0.35);
+        }
+
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: var(--slider-track);
+            border-radius: 3px;
+        }
+
+        input[type=range]::-moz-range-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: var(--mtn-blue);
+            border: 3px solid var(--mtn-yellow);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 79, 159, 0.35);
+        }
+
+        .slider-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Monthly Payment Results */
+        .result-container {
+            background: #ffffff;
+            border: 1.5px solid var(--mtn-blue);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            margin-top: 20px;
+        }
+
+        .result-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .result-amount {
+            color: var(--mtn-blue);
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .interest-rate-info {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* Primary Action Button - MTN Yellow with Blue Text */
+        .btn-apply {
+            background: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            margin-bottom: 28px;
+            transition: background-color 0.2s, transform 0.1s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 14px rgba(255, 204, 0, 0.45);
+        }
+
+        .btn-apply:active {
+            background-color: var(--mtn-yellow-dark);
+            transform: scale(0.99);
+        }
+
+        /* Features List Section */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding-top: 8px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feature-icon-svg {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: var(--calc-bg);
+            border-radius: 10px;
+            border: 1px solid var(--calc-border);
+        }
+
+        .feature-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .feature-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--mtn-blue);
+        }
+
+        .feature-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer-banner {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Blue & Yellow Header Navigation Bar -->
+<div class="app-header">
+    <div style="width: 24px;"></div>
+    <div class="header-title">
+        <span class="mtn-badge">MTN</span><span>MoMo</span><span class="region">RW</span>
+    </div>
+    <div class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<div class="card">
+    <h1 class="main-title">Bona inguzanyo yawe<br>Byihuse kandi Byoroshye</h1>
+    <div class="subtext">Kwemezwa vuba • Inyungu nto •<br>Amategeko yoroshye</div>
+
+    <!-- Inside Calculator Box -->
+    <div class="calculator-container">
+        <div class="calculator-title">Kubara inguzanyo</div>
+
+        <!-- Loan Amount Selector -->
+        <div class="slider-section">
+            <div class="slider-header">
+                <span>Umubare w'inguzanyo</span>
+                <span id="valAmt" class="accent-text">250 000 RWF</span>
+            </div>
+            <input type="range" id="amt" min="25000" max="2500000" step="5000" value="250000">
+            <div class="slider-footer">
+                <span>25 000 RWF</span>
+                <span>2 500 000 RWF</span>
+            </div>
+        </div>
+
+        <!-- Duration Selector -->
+        <div class="slider-section">
+            <div class="slider-header">
+                <span>Igihe cyo kwishyura</span>
+                <span id="valDur" class="accent-text">amezi 12</span>
+            </div>
+            <input type="range" id="dur" min="6" max="60" step="1" value="12">
+            <div class="slider-footer">
+                <span>amezi 6</span>
+                <span>amezi 60</span>
+            </div>
+        </div>
+
+        <!-- Display Area -->
+        <div class="result-container">
+            <span class="result-label">Ubwishyu bwa buri kwezi</span>
+            <span id="monthly" class="result-amount">21 875 RWF</span>
+        </div>
+        
+        <div class="interest-rate-info">
+            Igipimo cy'inyungu: 5% ku mwaka
+        </div>
+    </div>
+
+    <!-- Main CTA Button -->
+    <button class="btn-apply" onclick="goToPage2()">SABA UBU</button>
+
+    <!-- Bottom Features -->
+    <div class="features-list">
+        <div class="feature-item">
+            <div class="feature-icon-svg">
+                <!-- Lightning Bolt Icon -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffcc00" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#004f9f" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="feature-text">
+                <span class="feature-title">Byihuse</span>
+                <span class="feature-desc">Igisubizo mu masaha 24</span>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon-svg">💰</div>
+            <div class="feature-text">
+                <span class="feature-title">Inyungu nto</span>
+                <span class="feature-desc">Guhera kuri 5% / ku mwaka</span>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon-svg">🔒</div>
+            <div class="feature-text">
+                <span class="feature-title">Umutekano usesuye</span>
+                <span class="feature-desc">Umutekano wo ku rwego rwa banki</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer-banner">
+    © 2026 MTN Mobile Money Rwanda (MoMo RW)
+</div>
+
+<script>
+    let calculatedMonthly = 21875;
+
+    function formatRWF(value) {
+        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function update() {
+        const amtEl = document.getElementById('amt');
+        const durEl = document.getElementById('dur');
+
+        if (!amtEl || !durEl) return;
+
+        const principal = Number(amtEl.value) || 0;
+        const durationMonths = Number(durEl.value) || 1;
+
+        // Display updated values in labels with RWF currency
+        document.getElementById('valAmt').innerText = `${formatRWF(principal)} RWF`;
+        document.getElementById('valDur').innerText = `amezi ${durationMonths}`;
+
+        // 5% interest rate formula
+        const annualRate = 0.05;
+        const totalInterest = principal * annualRate * (durationMonths / 12);
+        const totalAmount = principal + totalInterest;
+        calculatedMonthly = Math.round(totalAmount / durationMonths);
+
+        document.getElementById('monthly').innerText = `${formatRWF(calculatedMonthly)} RWF`;
+    }
+
+    function goToPage2() {
+        const amtEl = document.getElementById('amt');
+        const durEl = document.getElementById('dur');
+
+        if (!amtEl || !durEl) return;
+
+        // Save into local storage
+        localStorage.setItem('amount', amtEl.value);
+        localStorage.setItem('loan_amount', amtEl.value);
+        
+        localStorage.setItem('loanDuration', durEl.value);
+        localStorage.setItem('loan_term', durEl.value);
+        localStorage.setItem('duration', durEl.value);
+
+        localStorage.setItem('monthly_repayment', calculatedMonthly);
+
+        window.location.href = "/page2";
+    }
+
+    window.onload = () => {
+        const tg = window.Telegram?.WebApp;
+
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
+
+        const amtEl = document.getElementById('amt');
+        const durEl = document.getElementById('dur');
+
+        if (amtEl) amtEl.addEventListener('input', update);
+        if (durEl) durEl.addEventListener('input', update);
+
+        update();
+    };
+</script>
+
+</body>
+</html>
