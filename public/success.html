@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTN MoMo Rwanda - Inguzanyo yemejwe</title>
+    
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --mtn-blue: #004f9f;          /* MTN MoMo Signature Deep Blue */
+            --mtn-blue-dark: #003875;
+            --mtn-gradient: linear-gradient(180deg, #0066cc 0%, #004f9f 100%);
+            --mtn-yellow: #ffcc00;        /* MTN Signature Yellow */
+            --mtn-yellow-dark: #e6b800;
+            --mtn-dark: #102542;
+            --bg-color: #ffffff;
+            --text-dark: #102542;
+            --text-muted: #5a6b82;
+            --warning-bg: #eef5fc;
+            --warning-border: #004f9f;
+            --warning-title: #004f9f;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--mtn-blue);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .screen-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-color);
+            border-radius: 28px;
+            border-top: 5px solid var(--mtn-yellow);
+            padding: 30px 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Checkmark Circle Icon - MTN Blue & Yellow */
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--mtn-gradient);
+            border: 4px solid var(--mtn-yellow);
+            color: var(--mtn-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 18px rgba(0, 79, 159, 0.35);
+        }
+
+        /* Title Header */
+        .congrats-title {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--mtn-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sub-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            text-align: center;
+            line-height: 1.45;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        /* Approved Amount MTN Card */
+        .amount-box {
+            width: 100%;
+            background: var(--mtn-gradient);
+            border-bottom: 4px solid var(--mtn-yellow);
+            border-radius: 16px;
+            padding: 22px 15px;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 16px rgba(0, 79, 159, 0.3);
+        }
+
+        .amount-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--mtn-yellow);
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        /* Notice Card */
+        .info-card {
+            width: 100%;
+            background-color: var(--warning-bg);
+            border: 1.5px solid var(--warning-border);
+            border-left: 5px solid var(--mtn-yellow);
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--warning-title);
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-body {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-dark);
+        }
+
+        /* Detail List */
+        .details-list {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--mtn-blue);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .icon-bg {
+            width: 44px;
+            height: 44px;
+            background-color: #eef5fc;
+            border: 1px solid #cde0f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .detail-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* Quick Actions */
+        .action-title {
+            width: 100%;
+            font-weight: 800;
+            margin: 15px 0 12px;
+            color: var(--mtn-blue);
+            font-size: 15px;
+        }
+
+        .btn-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-white {
+            background: white;
+            border: 1px solid #d5e2f0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-white:hover {
+            background-color: #eef5fc;
+            border-color: var(--mtn-blue);
+        }
+
+        .next-steps {
+            width: 100%;
+            background-color: #f4f7fb;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e2ebf5;
+        }
+
+        /* MTN Yellow Home Button with Blue Text */
+        .home-btn {
+            background-color: var(--mtn-yellow);
+            color: var(--mtn-blue);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(255, 204, 0, 0.45);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .home-btn:hover {
+            background-color: var(--mtn-yellow-dark);
+        }
+
+        .home-btn:active {
+            transform: scale(0.99);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+        
+        <!-- Header Checkmark -->
+        <div class="check-circle">✓</div>
+        
+        <div class="congrats-title">
+            <span>🎉</span> Amashimwe!
+        </div>
+
+        <div class="sub-text">
+            Inguzanyo yawe ya MTN MoMo <b>yemejwe!</b> Amafaranga azoherezwa vuba.
+        </div>
+
+        <!-- Approved Amount MTN Card -->
+        <div class="amount-box">
+            <div class="amount-label">UMUBARE WEMEJWE</div>
+            <div class="amount-value" id="display-amount">300 000 RWF</div>
+        </div>
+
+        <!-- Compliance Notice -->
+        <div class="info-card">
+            <div class="info-header">⚠️ ITANGAZO RYO KUBAHIRIZA AMATEGEKO</div>
+            <div class="info-body">
+                Konti yawe ya MTN MoMo igomba gukomeza gukora kandi ikagira amafaranga y'ingwate nibura <b>10% by'umubare w'inguzanyo wasabye</b>. Ayo mafaranga y'ingwate asubizwa yose nyuma yo kwishyura inguzanyo yose kandi agufasha kubona inguzanyo zifite amafaranga menshi.
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-list">
+            <div class="details-heading">
+                <span>💳</span> Ibisobanuro by'inguzanyo
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">🇷🇼</div>
+                <div>
+                    <div class="detail-label">NUMERO YA TELEFONE</div>
+                    <div class="detail-val" id="display-phone">+250 ...</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">💵</div>
+                <div>
+                    <div class="detail-label">UBWISHYU BWA BURI KWEZI</div>
+                    <div class="detail-val" id="display-monthly">27 000 RWF</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📅</div>
+                <div>
+                    <div class="detail-label">IGIHE CYO KWISHYURA</div>
+                    <div class="detail-val" id="display-term">Amezi 12</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📈</div>
+                <div>
+                    <div class="detail-label">IGIPIMO CY'INYUNGU</div>
+                    <div class="detail-val">5% ku mwaka</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-title">Ibikorwa byihuse</div>
+        <div class="btn-list">
+            <div class="btn-white">💰 Kubitsa</div>
+            <div class="btn-white">💸 Kubikuza</div>
+            <div class="btn-white">📄 Inyandiko z'imibare</div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <div style="font-weight: 800; color: var(--mtn-blue); margin-bottom: 6px; font-size: 14px;">📱 Ibikurikira:</div>
+            <div style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                Uzakira ubutumwa bwa SMS bwemeza bwa MTN MoMo bufite amakuru yo kohereza amafaranga mu masaha 24.
+            </div>
+        </div>
+
+        <button class="home-btn" onclick="window.location.href='/'">🏠 Subira ku rupapuro rubanza</button>
+
+    </div>
+
+    <script>
+        function formatRWF(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.Telegram?.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+
+            // Retrieve stored data from earlier pages
+            const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone') || "781234567";
+            const loanAmount = localStorage.getItem('loan_amount') || localStorage.getItem('amount') || "300000";
+            const loanTerm = localStorage.getItem('loan_term') || localStorage.getItem('duration') || "12";
+            const monthlyPay = localStorage.getItem('monthly_repayment') || localStorage.getItem('monthly') || "27000";
+
+            // Format values with RWF currency
+            const numAmount = Number(loanAmount.toString().replace(/\D/g, '')) || 300000;
+            const numMonthly = Number(monthlyPay.toString().replace(/\D/g, '')) || 27000;
+
+            const formattedAmount = `${formatRWF(numAmount)} RWF`;
+            const formattedMonthly = `${formatRWF(numMonthly)} RWF`;
+
+            // Clean & format Rwanda phone (+250)
+            let rawPhone = savedPhone.replace(/\D/g, '');
+            if (rawPhone.startsWith('250')) {
+                rawPhone = rawPhone.slice(3);
+            }
+            const formattedPhone = rawPhone ? `+250 ${rawPhone}` : "+250 ...";
+
+            // Bind values to the UI
+            document.getElementById('display-amount').innerText = formattedAmount;
+            document.getElementById('display-phone').innerText = formattedPhone;
+            document.getElementById('display-term').innerText = "Amezi " + loanTerm;
+            document.getElementById('display-monthly').innerText = formattedMonthly;
+        });
+    </script>
+</body>
+</html>
